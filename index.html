@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ne"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>सामुदायिक विद्यालय तलबी भर्पाइ</title>
+<style>
+:root{--bg:#f3f6fb;--fg:#14213d;--card:#fff;--bd:#b9c4d8;--pri:#0b3d91;--pri2:#1d5fd0;--hd:#e3ebf8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--fg:#e8edf7;--card:#1a2232;--bd:#3a4660;--hd:#24304a;--pri:#2a5bbf;--pri2:#4b84e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151f;--fg:#e8edf7;--card:#1a2232;--bd:#3a4660;--hd:#24304a;--pri:#2a5bbf;--pri2:#4b84e6;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+.lat,#lg,#cp,#fp,#adm,[data-rd]{font-family:Arial,Helvetica,sans-serif!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Kalimati','Mukta','Noto Sans Devanagari','Mangal',sans-serif;font-size:14px}
+header{background:var(--pri);color:#fff;text-align:center;padding:18px 10px;font-size:clamp(22px,4vw,38px);font-weight:700;letter-spacing:.5px;text-shadow:0 2px 4px rgba(0,0,0,.35)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--card);border-bottom:1px solid var(--bd)}
+button{background:var(--pri2);color:#fff;border:0;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+button.alt{background:#6b7a99}button.on{outline:3px solid #ffb703}
+input,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:4px;max-width:100%}
+.wrap{padding:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:3px 4px;text-align:center}
+th{background:var(--hd);font-size:12px}
+td input[type=text]{width:100%;min-width:60px}td input.n{width:90px;text-align:right}
+.ro{background:var(--hd);font-variant-numeric:tabular-nums}
+.view{display:none}.view.show{display:block}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9}
+.ov.show{display:flex}.box{background:var(--card);padding:20px;border-radius:10px;display:grid;gap:8px;min-width:260px}
+.sig{display:flex;justify-content:space-between;margin-top:30px;font-size:12px}
+.sheet th,.sheet td{font-size:11px;padding:2px}
+.sheet td.nm{text-align:left;white-space:nowrap}
+.ttl{text-align:center;font-weight:700;margin:6px 0}
+@media print{
+@page{size:A4 landscape;margin:0}
+body{padding:5mm;font-family:'Kalimati','Nepali Font',sans-serif;font-size:9pt;background:#fff;color:#000}
+.no-print,header{display:none!important}
+.page-break{page-break-after:always}
+table{width:100%;border-collapse:collapse;table-layout:auto}
+th,td{border:1px solid #000;padding:3px 2px;text-align:center;font-size:8.5pt;background:#fff!important;color:#000}
+.wrap{padding:0;overflow:visible}
+body.p1 #pg2,body.p2 #pg1{display:none}
+input{border:0;background:none;color:#000;width:auto!important;text-align:center}.sheet td input{width:13mm!important;min-width:0!important;padding:0}.sheet th,.sheet td{padding:2px 1px!important}
+}
+</style></head><body>
+<header class="no-print"><img id="logoH" alt="" style="height:56px;vertical-align:middle;margin-right:12px;display:none;background:#fff;border-radius:6px;padding:2px">सामुदायिक विद्यालय तलबी भर्पाइ</header>
+<div class="bar no-print">
+
+<button data-v="4">विद्यालय विवरण</button><button data-v="1">तलब विवरण</button><button data-v="2">शिक्षक/ कर्मचारी विवरण</button><button data-v="3">तलबी भर्पाइ</button><button class="alt" id="pwb">Password परिवर्तन गर्नुहोस्</button><button id="saveB">💾 Save</button><button class="alt" id="outB">Logout</button>
+</div>
+
+<div class="view" id="v0"><div class="wrap"><svg viewBox="0 0 600 320" style="max-width:640px;width:100%;display:block;margin:20px auto" role="img" aria-label="विद्यालय, किताब र तलब"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ff"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient></defs><rect width="600" height="320" rx="18" fill="url(#sk)"/><circle cx="510" cy="70" r="34" fill="#ffd166"/><path d="M0 270 Q150 240 300 265 T600 255 V320 H0Z" fill="#7bc47f"/><rect x="170" y="130" width="260" height="130" fill="#f2e3c9" stroke="#0b3d91" stroke-width="3"/><polygon points="150,130 300,70 450,130" fill="#0b3d91"/><rect x="268" y="190" width="64" height="70" fill="#0b3d91"/><rect x="190" y="160" width="50" height="40" fill="#9cc3ff" stroke="#0b3d91" stroke-width="2"/><rect x="360" y="160" width="50" height="40" fill="#9cc3ff" stroke="#0b3d91" stroke-width="2"/><line x1="300" y1="72" x2="300" y2="26" stroke="#444" stroke-width="3"/><polygon points="300,26 346,40 300,54" fill="#d62839"/><path d="M200 300 Q250 284 300 300 Q350 284 400 300 V318 Q350 302 300 318 Q250 302 200 318Z" fill="#fff" stroke="#0b3d91" stroke-width="2"/><g stroke="#b8860b" stroke-width="2" fill="#ffc233"><ellipse cx="85" cy="272" rx="36" ry="10"/><ellipse cx="85" cy="260" rx="36" ry="10"/><ellipse cx="85" cy="248" rx="36" ry="10"/></g><text x="85" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#7a5200">रू</text></svg></div></div>
+
+<div class="view" id="v1"><div class="wrap">
+<div class="bar no-print" style="padding:0 0 8px;border:0;background:none"><button class="alt" id="bkA" style="display:none">← Admin</button><button id="msv" style="display:none">Save Master Salary</button><button id="exb" style="display:none">Export Salary Details</button><button id="imb" style="display:none">Import from Excel File</button><button id="apall" style="display:none">Save &amp; Apply to ALL Schools</button><input type="file" id="imf" accept=".xlsx,.xls,.csv" hidden><button class="alt" id="mapl" style="display:none">Apply Master Salary</button></div><h3>तलब विवरण</h3>
+<label>प्र. अ. भत्ता <input class="n" type="text" inputmode="decimal" id="hm" data-s="hm"></label>
+<table style="margin-top:8px"><thead><tr><th>क्र. सं.</th><th>तह</th><th>श्रेणी</th><th>तलब स्केल</th><th>ग्रेड रकम</th><th>महंगी भत्ता</th><th>पोषाक भत्ता</th><th>सञ्चय कोष (%)</th><th>ना.ल. कोष</th><th>प्रोत्साहन भत्ता</th></tr></thead><tbody id="salb"></tbody></table>
+</div></div>
+
+<div class="view" id="v2"><div class="wrap">
+<div class="bar" style="padding:0 0 8px;border:0;background:none">
+<button id="addr">+ पङ्क्ति थप्नुहोस्</button><button class="alt" id="delr">− पछिल्लो हटाउनुहोस्</button>
+<label>महिना संख्या <select id="m2" data-s="m"></select></label><label>महिनाको नाम <input type="text" id="mn" list="mnl" data-s="mn" style="width:150px" placeholder="जस्तै: श्रावण"></label><datalist id="mnl"><option value="बैशाख"><option value="जेठ"><option value="अषाढ"><option value="श्रावण"><option value="भाद्र"><option value="आश्विन"><option value="कार्तिक"><option value="मङ्सिर"><option value="पौष"><option value="माघ"><option value="फाल्गुण"><option value="चैत"></datalist><label>चाडपर्व खर्च / पोशाक भत्ता <select id="fsel" data-s="fest"></select></label></div>
+<table><thead><tr><th>क्र. सं.</th><th>शिक्षकको नाम थर (नेपाली)</th><th>Name (English)</th><th>नियुक्ति मिति</th><th>तह</th><th>श्रेणी</th><th>किसिम</th><th>तलब स्केल</th><th>दिन</th><th>Grade</th><th>ग्रेड संख्या</th><th>क.सं. कोष</th><th>ना.ल. कोष</th><th>प्र. अ. भत्ता</th><th>महंगी भत्ता</th><th id="fth"></th><th>प्रोत्साहन भत्ता</th></tr></thead><tbody id="stb"></tbody></table>
+</div></div>
+
+<div class="view" id="v3"><div class="wrap">
+<div class="no-print bar" style="padding:0 0 8px;border:0;background:none">
+<button class="alt" data-v="0">Return to Dashboard</button><button class="lat" id="pp1">Print Page 1</button><button class="lat" id="pp2">Print Page 2</button><button id="pdfB">Export to PDF</button></div>
+<div id="pg1"></div><div id="pg2"></div>
+</div></div>
+
+<div class="view" id="v4"><div class="wrap"><h3>विद्यालय विवरण</h3>
+<div id="schf" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px"></div>
+<div style="margin-top:14px"><b>विद्यालयको लोगो</b><br><img id="logoP" alt="" style="height:80px;display:none;margin:8px 0;background:#fff;padding:2px;border:1px solid var(--bd)"><br><button id="logoB">Logo अपलोड</button> <button class="alt" id="logoDel">Logo हटाउनुहोस्</button><input type="file" id="logoIn" accept="image/*" hidden></div></div></div>
+<div class="ov show" id="lg" style="background:var(--bg)"><div class="box"><b>सामुदायिक विद्यालय तलबी भर्पाइ</b><input id="lid" data-rd="1" placeholder="School ID"><input type="password" id="lpw" data-rd="1" placeholder="Password"><button id="lgo">Login</button><a href="#" id="fgt" style="font-size:12px;color:var(--pri2)">Forgot password? (Master Admin)</a><small id="lmsg"></small></div></div>
+<div id="adm" class="wrap" style="display:none"><h3>Master Admin</h3><div class="bar"><button data-a="s">Schools</button><button data-a="r">Overview Report</button><button id="gsal">Master Salary Details</button><button id="apa">Apply Master Salary to ALL Schools</button><button class="alt" id="apb">Change Password</button><button class="alt" id="alo">Logout</button></div>
+<div id="as"><div class="bar"><input id="aid" data-rd="1" placeholder="School ID"><input id="anm" placeholder="School name"><input id="aad" placeholder="Address"><input id="apw" data-rd="1" placeholder="Password"><button id="asv">Add / Save</button><button class="alt" id="acl">Clear</button></div><table><thead><tr><th>ID</th><th>Name</th><th>Address</th><th>Password</th><th>Status</th><th>Actions</th></tr></thead><tbody id="atb"></tbody></table></div><div id="ar" style="display:none"></div></div>
+<div class="ov" id="cp"><div class="box"><b>Change Password</b><input type="password" id="c0" data-rd="1" placeholder="Current password"><input type="password" id="c1" data-rd="1" placeholder="New password"><input type="password" id="c2" data-rd="1" placeholder="Re-enter new password"><div><button id="cpok">Change Password</button> <button class="alt" id="cpx">Cancel</button></div><small id="cpm"></small></div></div>
+<div class="ov" id="fp"><div class="box"><b>Forgot Password (Master Admin)</b><input id="f0" data-rd="1" placeholder="Registered phone number"><input type="password" id="f3" data-rd="1" placeholder="Secret code (any one of three)"><input type="password" id="f1" data-rd="1" placeholder="New password"><input type="password" id="f2" data-rd="1" placeholder="Re-enter new password"><div><button id="fpok">Change Password</button> <button class="alt" id="fpx">Cancel</button></div><small id="fpm"></small></div></div>
+<div id="toast" class="no-print" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:8px 16px;border-radius:20px;display:none;z-index:20"></div>
+<div class="ov" id="ov"><div class="box"><b id="ovt">Password</b>
+<input type="password" id="p1" placeholder="Password"><input type="password" id="p2" placeholder="नयाँ Password" style="display:none">
+<div><button id="ovok">ठीक छ</button> <button class="alt" id="ovc">रद्द</button></div><small id="ovm"></small></div></div>
+
+<script>
+var DES=[["माध्यमिक","प्रथम"],["माध्यमिक","द्वितीय"],["माध्यमिक","तृतीय"],["साबिक उच्च माध्यमिक","-"],["निम्न माध्यमिक","प्रथम"],["निम्न माध्यमिक","द्वितीय"],["निम्न माध्यमिक","तृतीय"],["प्राथमिक","प्रथम"],["प्राथमिक","द्वितीय"],["प्राथमिक","तृतीय"]];
+var LV=["माध्यमिक","उच्च माध्यमिक","साबिक उच्च माध्यमिक","निम्न माध्यमिक","प्राथमिक","लेखापाल","स.का.","का.स.","विद्यालय नर्म","बाल विकास"],RK=["प्रथम","द्वितीय","तृतीय","-"];
+var KIND=["स्थायी","अस्थायी","करार","राहत","निजि स्रोत","संघीय अनुदान","प्रदेश अनुदान","गा.पा. अनुदान","नगर अनुदान","स्वयंसेवक शिक्षक","सट्टा शिक्षक"];
+var P1=25,P2=25,KEY="talabi_bharpai_v1";
+function newSt(){return{name:"",en:"",date:"",lvl:"",rank:"",kind:"स्थायी",days:"",gOn:false,gn:1,kos:false,nalu:false,ph:false,dear:false,fest:"",inc:false,R:"",S:""}}
+var SALDATA=[["प्राथमिक","प्रथम",40518,1602,5000,10000,10,400,40518],["प्राथमिक","द्वितीय",38203,1273,5000,10000,10,400,38203],["प्राथमिक","तृतीय",35192,1206,5000,10000,10,400,35192],["निम्न माध्यमिक","प्रथम",50446,1682,5000,10000,10,400,50446],["निम्न माध्यमिक","द्वितीय",40518,1602,5000,10000,10,400,40518],["निम्न माध्यमिक","तृतीय",38203,1273,5000,10000,10,400,38203],["माध्यमिक","प्रथम",62466,2082,5000,10000,10,400,62466],["माध्यमिक","द्वितीय",53611,1787,5000,10000,10,400,53611],["माध्यमिक","तृतीय",40518,1602,5000,10000,10,400,40518],["उच्च माध्यमिक","तृतीय",53611,"",5000,10000,10,"",""],["लेखापाल","",20000,"","",10000,10,"",""],["स.का.","",29250,"","",10000,10,"",""],["का.स.","",15000,"","",10000,10,"",""],["विद्यालय नर्म","",15000,"","",10000,10,"",""],["बाल विकास","",17000,"","","","","",""],["","","","","","","","",""],["","","","","","","","",""],["","","","","","","","",""],["","","","","","","","",""],["","","","","","","","",""]];
+function mk(a){return{lvl:a[0],rank:a[1],scale:a[2],grade:a[3],dear:a[4],unif:a[5],kos:a[6],ins:a[7],inc:a[8]}}
+function def(){return{m:1,hm:"",v2:1,sal:SALDATA.map(mk),st:[newSt()]}}
+var S=def(),ME={id:"",pw:""};
+var SB="https://vscugfzgkrfulwixtglh.supabase.co",SK="sb_publishable_Y_1F2eMpBQOvGoOa0E7ZuA_a4Dn4csQ";
+var RPC={login:["app_login","p_id","p_pw"],saveData:["app_save","p_id","p_pw","p_data"],changePw:["app_change_pw","p_id","p_pw","p_new"],adminSave:["admin_save","p_apw","p_sid","p_name","p_spw","p_old","p_addr"],adminToggle:["admin_toggle","p_apw","p_sid"],adminDel:["admin_delete","p_apw","p_sid"],adminSal:["admin_set_salary","p_apw","p_data"],adminRep:["admin_report","p_apw"],adminPw:["admin_change_pw","p_old","p_new"],adminForgot:["admin_reset_pw","p_phone","p_code","p_new"],adminApply:["admin_apply_salary","p_apw"]};
+function run(fn,args,cb){var d=RPC[fn],b={};for(var i=1;i<d.length;i++)b[d[i]]=args[i-1];
+fetch(SB+"/rest/v1/rpc/"+d[0],{method:"POST",headers:{"apikey":SK,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j&&j.message&&!("ok" in j))throw new Error(j.message);cb(j)}).catch(function(e){toast("⚠ त्रुटि: "+e.message)})}
+var svT,dirty=false;
+function save(){if(!ME.id||ME.role=="admin")return;dirty=true;clearTimeout(svT);svT=setTimeout(doSave,1500)}
+function doSave(){if(!ME.id||!dirty)return;dirty=false;run("saveData",[ME.id,ME.pw,JSON.stringify(S)],function(x){toast(x&&x.ok?"✔ Saved Successfully!":"⚠ Save failed — please login again")})}
+function n(v){v=parseFloat(v);return isNaN(v)?0:v}
+function f(v){v=Math.round(v*100)/100;return v%1?v.toFixed(2):String(v)}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function $(i){return document.getElementById(i)}
+function opts(a,v,blank){return(blank?'<option value=""></option>':'')+a.map(function(x){return'<option'+(x==v?' selected':'')+'>'+x+'</option>'}).join('')}
+function find(l,r){return S.sal.filter(function(x){return x.lvl==l&&x.rank==r})[0]||{}}
+function levels(){var a=[];S.sal.forEach(function(x){if(n(x.scale)>0&&a.indexOf(x.lvl)<0)a.push(x.lvl)});return a}
+function ranks(l){var a=[];S.sal.forEach(function(x){if(x.lvl==l&&n(x.scale)>0&&a.indexOf(x.rank)<0&&x.rank)a.push(x.rank)});return a}
+function days(s){return(s.days===""||s.days==null)?S.m*30:n(s.days)}
+
+function calc(s){var z=find(s.lvl,s.rank),c={};
+c.C=n(z.scale);c.D=s.gOn?n(s.gn):0;c.E=n(z.grade)*c.D;c.F=c.C+c.E;c.G=s.kos?c.F*n(z.kos)/100:0;c.H=s.nalu?n(z.ins):0;
+c.I=s.ph?n(S.hm):0;c.J=s.dear?n(z.dear):0;c.K=s.inc?n(z.inc):0;
+c.L=c.F+c.G+c.H+c.I+c.J+c.K;var d=days(s);
+c.M=(c.G*2)/30*d;c.N=c.H*S.m*2;c.O=!s.chad?0:(S.fest=="चाडपर्व खर्च"?c.F:(S.fest=="पोशाक भत्ता"?n(z.unif):0));
+c.P=(c.L/30*d)+c.O-(c.M+c.N);c.Q=Math.round(c.P*0.01);
+c.R=n(s.R);c.S=n(s.S);c.T=c.M+c.N+c.Q+c.R+c.S;c.U=c.P-c.Q-c.R-c.S;return c}
+
+function rSal(){$("hm").value=S.hm;
+$("salb").innerHTML=S.sal.map(function(x,i){var has=n(x.scale)>0||n(x.grade)>0;
+function inp(k){return'<td><input class="n" type="text" inputmode="decimal" data-s="sal" data-i="'+i+'" data-f="'+k+'" value="'+esc(x[k])+'"></td>'}
+return'<tr><td>'+(has?S.sal.slice(0,i+1).filter(function(y){return n(y.scale)>0||n(y.grade)>0}).length:"")+'</td>'+(i>=15?'<td><input type="text" style="width:100%" placeholder="नयाँ तह/पद" data-s="sal" data-i="'+i+'" data-f="lvl" value="'+esc(x.lvl)+'"></td>':'<td><select data-s="sal" data-i="'+i+'" data-f="lvl">'+opts(LV,x.lvl,1)+'</select></td>')+''+(i>=15?'<td><input type="text" style="width:100%" data-s="sal" data-i="'+i+'" data-f="rank" value="'+esc(x.rank)+'"></td>':'<td><select data-s="sal" data-i="'+i+'" data-f="rank">'+opts(RK,x.rank,1)+'</select></td>')+''+inp("scale")+inp("grade")+inp("dear")+inp("unif")+inp("kos")+inp("ins")+inp("inc")+'</tr>'}).join("")}
+
+function rSt(){var h="";S.st.forEach(function(s,i){var z=find(s.lvl,s.rank),lv=levels(),rk=ranks(s.lvl);
+function d(k,t,x){return'data-s="st" data-i="'+i+'" data-f="'+k+'"'}
+function cb(k,dis){return'<td><input type="checkbox" '+d(k)+(s[k]?' checked':'')+(dis?' disabled':'')+'></td>'}
+var gn="";for(var g=1;g<=10;g++)gn+='<option'+(g==s.gn?' selected':'')+'>'+g+'</option>';
+h+='<tr><td>'+(i+1)+'</td><td><input type="text" '+d("name")+' value="'+esc(s.name)+'"></td><td><input type="text" '+d("en")+' value="'+esc(s.en)+'"></td><td><input type="text" placeholder="2080-04-01" style="width:95px" '+d("date")+' value="'+esc(s.date)+'"></td><td><select '+d("lvl")+'>'+opts(lv,s.lvl,1)+'</select></td><td><select '+d("rank")+'>'+opts(rk,s.rank,1)+'</select></td><td><select '+d("kind")+'>'+opts(KIND,s.kind)+'</select></td><td class="ro">'+(n(z.scale)?f(n(z.scale)):"")+'</td><td><input class="n" type="text" style="width:55px" '+d("days")+' value="'+(s.days===""?S.m*30:esc(s.days))+'"></td>'+cb("gOn")+'<td><select '+d("gn")+(s.gOn?'':' disabled')+'>'+gn+'</select></td>'+cb("kos")+cb("nalu")+cb("ph")+cb("dear")+(S.fest?cb("chad"):"")+cb("inc")+'</tr>'});
+$("stb").innerHTML=h;$("fth").textContent=S.fest||"";$("fth").style.display=S.fest?"":"none"}
+
+var COLS=[["क्र. सं.","A"],["शिक्षक/ कर्मचारीको नाम","B"],["स्केल","C"],["ग्रेड सं.","D"],["ग्रेड रकम","E"],["तलब र ग्रेड जम्मा","F"],["क.सं. कोष थप","G"],["ना.ल. कोष थप","H"],["पदीय भत्ता","I"],["महंगी भत्ता","J"],["प्रोत्साहन भत्ता","K"],["मासिक त. भ.","L"],["क.सं. कोष कट्टी","M"],["ना.ल. कोष कट्टी","N"],["चाडपर्व खर्च","O"],["","P"],["सा. सु. कर कट्टी","Q"],["बचत वृद्धि कोष कट्टी","R"],["पेश्की","S"],["जम्मा कट्टी","T"],["खुद पाउने","U"],["हस्ताक्षर","V"]];
+var SUMK=["E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U"];
+function tbl(list,first){var th=COLS.filter(function(c){return c[1]!="O"||FEST.length}).map(function(c){var t=c[1]=="P"?S.m+" महिनाको जम्मा त.भ.":c[1]=="O"?FEST.join(" / "):c[0];return'<th>'+t+'</th>'}).join("");
+var tot={};SUMK.forEach(function(k){tot[k]=0});
+var rows=list.map(function(o){var s=o.s,c=calc(s);SUMK.forEach(function(k){tot[k]+=c[k]});
+function v(k){return'<td>'+(c[k]?f(c[k]):'')+'</td>'}
+function vb(k,on){return on?v(k):'<td></td>'}
+function ed(k){return'<td><input class="n" style="width:70px" type="text" inputmode="decimal" data-s="br" data-i="'+o.i+'" data-f="'+k+'" value="'+esc(s[k])+'"></td>'}
+return'<tr><td>'+o.sn+'</td><td class="nm">'+esc(s.name)+'</td>'+v("C")+'<td>'+(c.D||'')+'</td>'+v("E")+v("F")+vb("G",s.kos)+vb("H",s.nalu)+v("I")+v("J")+v("K")+v("L")+vb("M",s.kos)+vb("N",s.nalu)+(FEST.length?v("O"):"")+v("P")+v("Q")+ed("R")+ed("S")+v("T")+v("U")+'<td style="min-width:90px"></td></tr>'}).join("");
+var tr='<tr><th colspan="2">जम्मा</th><th></th><th></th>'+SUMK.map(function(k){return'<th>'+f(tot[k])+'</th>'}).join("").replace(/(<th>[^<]*<\/th>){0}/,"")+'<th></th></tr>';
+// reorder so totals align: build explicit
+var cells="";COLS.slice(2).forEach(function(c){if(c[1]=="O"&&!FEST.length)return;cells+=SUMK.indexOf(c[1])>=0?'<th>'+(tot[c[1]]?f(tot[c[1]]):'')+'</th>':'<th></th>'});
+tr='<tr><th colspan="2">जम्मा</th>'+cells+'</tr>';
+return schHdr()+'<div class="ttl">'+((S.sch||{}).fy?'आ.व. '+esc(S.sch.fy)+' ':'')+(S.mn?esc(S.mn)+' ':'')+S.m+' महिनाको तलबी भर्पाइ'+(first?'':' (Page <span class="lat">2</span>)')+'</div><table class="sheet"><thead><tr>'+th+'</tr></thead><tbody>'+rows+tr+'</tbody></table><div class="sig"><span>तयार गर्ने: ..............'+((S.sch||{}).acc?'<br>'+esc(S.sch.acc):'')+'</span><span>सिफारिस गर्ने: ..............</span><span>प्र.अ.: ..............'+((S.sch||{}).hmn?'<br>'+esc(S.sch.hmn):'')+'</span></div>'}
+
+var SCH=[["name","विद्यालयको नाम"],["addr","ठेगाना"],["code","विद्यालय कोड"],["local","स्थानीय तह (गा.पा./न.पा.)"],["dist","जिल्ला"],["prov","प्रदेश"],["phone","फोन नं."],["email","इमेल"],["pan","PAN नं."],["est","स्थापना मिति"],["fy","आर्थिक वर्ष"],["hmn","प्र. अ. को नाम"],["acc","तयार गर्नेको नाम"],["note","थप विवरण"]];
+function rSch(){var c=S.sch||{};$("schf").innerHTML=SCH.map(function(x){return'<label>'+x[1]+'<br><input type="text" style="width:100%" data-s="sch" data-f="'+x[0]+'"'+(x[0]=="email"?' class="lat"':'')+' value="'+esc(c[x[0]])+'"></label>'}).join("");setLogo()}
+function schHdr(){var c=S.sch||{},a=[c.addr,c.local,c.dist,c.prov].filter(Boolean).join(", "),b=[];if(c.code)b.push("विद्यालय कोड: "+c.code);if(c.phone)b.push("फोन: "+c.phone);if(c.email)b.push(c.email);if(c.pan)b.push("PAN: "+c.pan);if(c.est)b.push("स्थापना: "+c.est);if(c.note)b.push(c.note);
+return'<div style="display:flex;align-items:center;justify-content:center;gap:12px;text-align:center">'+(S.logo?'<img src="'+S.logo+'" style="height:60px">':'')+'<div><div style="font-size:28px;font-weight:700">'+esc(c.name||"")+'</div>'+(a?'<div>'+esc(a)+'</div>':'')+(b.length?'<div style="font-size:11px">'+b.map(function(z){return z==c.email?'<span class="lat">'+esc(z)+'</span>':esc(z)}).join(" | ")+'</div>':'')+'</div></div>'}
+var FEST=[];function rBr(){var a=[],k=0;S.st.forEach(function(s,i){if(s.name&&s.name.trim()){k++;a.push({s:s,i:i,sn:k})}});FEST=S.fest?[S.fest]:[];
+$("pg1").innerHTML=tbl(a.slice(0,P1),true)+'<div class="page-break"></div>';
+$("pg2").innerHTML=a.length>P1?tbl(a.slice(P1,P1+P2),false):'<p class="no-print">दोस्रो पृष्ठमा देखाउने शिक्षक छैनन्।</p>'}
+
+function show(v){for(var i=0;i<5;i++)$("v"+i).className="view"+(i==v?" show":"");
+if(v==1)rSal();if(v==2)rSt();if(v==3)rBr();if(v==4)rSch()}
+function syncM(){$("mn").value=S.mn||"";$("fsel").innerHTML=opts(["चाडपर्व खर्च","पोशाक भत्ता"],S.fest,1);$("m2").innerHTML=opts([1,2,3,4,5,6,7,8,9,10,11,12],S.m)}
+
+document.addEventListener("click",function(e){var t=e.target;
+if(t.dataset&&t.dataset.v!=null)show(+t.dataset.v)});
+function onEdit(e,final){var t=e.target,sc=t.dataset&&t.dataset.s;if(!sc)return;
+var v=t.type=="checkbox"?t.checked:t.value,i=t.dataset.i,k=t.dataset.f;
+if(sc=="m"){S.m=Math.min(12,Math.max(1,parseInt(v)||1));S.st.forEach(function(s){});save();if(final){syncM();var cur=document.querySelector(".view.show");if(cur.id=="v2")rSt();if(cur.id=="v3")rBr()}return}
+if(sc=="mn"){S.mn=v;save();return}
+if(sc=="sch"){S.sch=S.sch||{};S.sch[k]=v;save();return}
+if(sc=="fest"){S.fest=v;save();if(final){var cu=document.querySelector(".view.show");if(cu.id=="v2")rSt();if(cu.id=="v3")rBr()}return}
+if(sc=="hm"){S.hm=v;save();return}
+if(sc=="sal"){S.sal[i][k]=v;save();if(final)rSal();return}
+if(sc=="st"){var s=S.st[i];s[k]=v;
+if(k=="lvl"){var r=ranks(v);if(r.indexOf(s.rank)<0)s.rank=r[0]||""}
+if(k=="days"&&v==="")s.days="";
+save();if(final&&k!="name"&&k!="en"&&k!="date"&&k!="days")rSt();else if(final&&k=="days")rSt();return}
+if(sc=="br"){S.st[i][k]=v;save();var a=document.activeElement,key=a&&a.dataset?a.dataset.i+"|"+a.dataset.f:null,pos=a&&a.selectionStart;rBr();
+if(key){var el=document.querySelector('#v3 [data-i="'+key.split("|")[0]+'"][data-f="'+key.split("|")[1]+'"]');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}}}
+document.addEventListener("input",function(e){if(e.target.type=="text"||e.target.type=="number")onEdit(e,false);if(e.target.dataset.s=="br")onEdit(e,false)});
+document.addEventListener("change",function(e){onEdit(e,true)});
+$("addr").onclick=function(){S.st.push(newSt());save();rSt()};
+$("delr").onclick=function(){if(S.st.length>1&&confirm("पछिल्लो पङ्क्ति हटाउने?")){S.st.pop();save();rSt()}};
+var T0=document.title;function pw(c){var st=document.querySelector("style").textContent,w=window.open("","_blank");
+if(!w){document.body.className=c;pr();return}
+w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>&nbsp;</title><style>'+st+'@page{size:A4 landscape;margin:0}@media screen{body{background:#fff;color:#000}}</style></head><body class="'+c+'">'+$("pg1").outerHTML+$("pg2").outerHTML+'</body></html>');
+w.document.close();setTimeout(function(){w.focus();w.print()},500)}
+function pr(){document.title="\u00a0";window.print();document.title=T0}
+$("pp1").onclick=function(){pw("p1")};
+$("pp2").onclick=function(){pw("p2")};
+window.onafterprint=function(){document.body.className=""};
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},3000)}
+$("saveB").onclick=function(){dirty=true;clearTimeout(svT);doSave()};
+$("outB").onclick=function(){clearTimeout(svT);run("saveData",[ME.id,ME.pw,JSON.stringify(S)],function(){doLogout()})};
+$("pdfB").onclick=function(){toast("In the print window choose Destination: Save as PDF");pw("")};
+
+var mode="login";
+function ov(m){mode=m;$("ov").className="ov show";$("p1").value="";$("p2").value="";$("ovm").textContent="";
+$("p2").style.display=m=="change"?"":"none";$("ovc").style.display=m=="login"?"none":"";
+$("ovt").textContent=m=="login"?"Password प्रविष्ट गर्नुहोस्":"Password परिवर्तन";$("p1").placeholder=m=="login"?"Password":"हालको Password"}
+$("pwb").onclick=function(){cpOpen(false)};
+$("ovc").onclick=function(){$("ov").className="ov"};
+$("ovok").onclick=function(){
+if($("p1").value!==S.pw){$("ovm").textContent="Password मिलेन";return}
+if(mode=="change"){var p=$("p2").value;if(!p){$("ovm").textContent="नयाँ Password लेख्नुहोस्";return}S.pw=p;save();alert("Password परिवर्तन भयो")}
+$("ov").className="ov"};
+$("p1").onkeydown=$("p2").onkeydown=function(e){if(e.key=="Enter")$("ovok").click()};
+function startApp(){if(!S.v2){S.sal=SALDATA.map(mk);S.v2=1}
+while(S.sal.length<20)S.sal.push(mk(["","","","","","","","",""]));
+S.st.forEach(function(s){if(s.fest){S.fest=S.fest||s.fest;s.chad=true;s.fest=""}else if(s.chad&&!S.fest)S.fest="चाडपर्व खर्च"});
+setLogo();rBr();syncM();rSal();show(0)}
+function setLogo(){var l=$("logoH");l.style.display=S.logo?"":"none";l.src=S.logo||"";var p=$("logoP");p.style.display=S.logo?"":"none";p.src=S.logo||""}
+$("logoB").onclick=function(){$("logoIn").click()};
+$("logoDel").onclick=function(){S.logo="";save();setLogo();rBr()};
+$("logoIn").onchange=function(e){var fl=e.target.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.logo=c.toDataURL("image/png");save();setLogo();rBr()};im.src=r.result};r.readAsDataURL(fl);e.target.value=""};
+
+var MSAL=null,SCHL=[],ED="",cpAdm=false;
+function rd(s){return String(s).replace(/[०-९]/g,function(c){return c.charCodeAt(0)-2406})}
+document.addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.rd){var v=t.value,w=rd(v);if(v!==w){var p=t.selectionStart;t.value=w;try{t.setSelectionRange(p,p)}catch(x){}}}},true);
+function blank(){return mk(["","","","","","","","",""])}
+$("lgo").onclick=function(){var id=rd($("lid").value.trim()),pw=rd($("lpw").value);$("lmsg").textContent="Please wait...";
+run("login",[id,pw],function(x){if(!x.ok){$("lmsg").textContent=x.msg;return}ME={id:id,pw:pw,role:x.role};MSAL=x.msal||null;$("lg").className="ov";
+if(x.role=="admin"){document.querySelector(".bar").style.display="none";$("adm").style.display="block";MSAL=MSAL||{sal:SALDATA.map(mk),hm:""};rAdm(x.schools);return}
+var d=x.data;S=Object.assign(def(),d||{});if(!d&&MSAL&&MSAL.sal){S.sal=JSON.parse(JSON.stringify(MSAL.sal));S.hm=MSAL.hm||""}
+S.sch=S.sch||{};if(!S.sch.name&&x.name)S.sch.name=x.name;if(!S.sch.addr&&x.addr)S.sch.addr=x.addr;startApp();$("mapl").style.display=MSAL?"":"none"})};
+$("lpw").onkeydown=function(e){if(e.key=="Enter")$("lgo").click()};
+/* change password */
+function cpOpen(a){cpAdm=a;$("cp").className="ov show";$("c0").value=$("c1").value=$("c2").value="";$("cpm").textContent=""}
+$("cpx").onclick=function(){$("cp").className="ov"};$("apb").onclick=function(){cpOpen(true)};
+$("cpok").onclick=function(){var o=rd($("c0").value),a=rd($("c1").value),b=rd($("c2").value),m=$("cpm");
+if(!o||!a||!b){m.textContent="Please fill all fields";return}if(a.length<4){m.textContent="New password must be at least 4 characters";return}if(a!==b){m.textContent="New passwords do not match";return}
+function done(x){if(x&&x.ok){ME.pw=a;$("cp").className="ov";toast("Password changed successfully!")}else m.textContent=(x&&x.msg)||"Current password is incorrect"}
+if(cpAdm)run("adminPw",[o,a],done);else run("changePw",[ME.id,o,a],done)};
+/* forgot password */
+$("fgt").onclick=function(e){e.preventDefault();$("fp").className="ov show";["f0","f1","f2","f3"].forEach(function(i){$(i).value=""});$("fpm").textContent=""};
+$("fpx").onclick=function(){$("fp").className="ov"};
+$("fpok").onclick=function(){var a=rd($("f1").value),b=rd($("f2").value),m=$("fpm");
+if(!$("f0").value.trim()||!$("f3").value.trim()||!a||!b){m.textContent="Please fill all fields";return}if(a.length<4){m.textContent="New password must be at least 4 characters";return}if(a!==b){m.textContent="New passwords do not match";return}
+run("adminForgot",[rd($("f0").value.trim()),rd($("f3").value.trim()),a],function(x){if(x&&x.ok){$("fp").className="ov";$("lmsg").textContent="Password changed. Please login."}else m.textContent=(x&&x.msg)||"Failed"})};
+/* admin: schools */
+function rAdm(l){SCHL=l;$("atb").innerHTML=l.map(function(x){var i=esc(x.id);return'<tr><td>'+i+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.addr||"")+'</td><td>'+(x.pw?esc(x.pw):'—')+'</td><td>'+(x.active?'Active':'Inactive')+'</td><td><button data-e="'+i+'">Edit</button> <button data-r="'+i+'">Reset</button> <button class="alt" data-t="'+i+'">'+(x.active?'Deactivate':'Activate')+'</button> <button class="alt" data-d="'+i+'">Delete</button></td></tr>'}).join("")}
+function aClr(){ED="";$("aid").value=$("anm").value=$("aad").value=$("apw").value="";$("apw").placeholder="Password"}
+$("acl").onclick=aClr;
+$("asv").onclick=function(){run("adminSave",[ME.pw,rd($("aid").value.trim()),$("anm").value,rd($("apw").value),ED,$("aad").value],function(x){if(!x.ok){toast("⚠ "+x.msg);return}rAdm(x.schools);aClr();toast("Saved Successfully!")})};
+$("atb").onclick=function(e){var d=e.target.dataset;
+if(d.e){var s=SCHL.filter(function(z){return z.id==d.e})[0];ED=d.e;$("aid").value=s.id;$("anm").value=s.name;$("aad").value=s.addr||"";$("apw").value=s.pw||"";$("apw").placeholder="Leave blank to keep password"}
+if(d.r){var np=Math.random().toString(36).slice(2,10);if(confirm("Reset password of "+d.r+"?\nNew password will be: "+np))run("adminSave",[ME.pw,d.r,"",np,d.r],function(x){if(x.ok){rAdm(x.schools);toast("Password reset")}else toast("⚠ "+x.msg)})}
+if(d.t)run("adminToggle",[ME.pw,d.t],function(x){if(x.ok)rAdm(x.schools)});
+if(d.d&&confirm("Delete school "+d.d+" and ALL its data permanently?"))run("adminDel",[ME.pw,d.d],function(x){if(x.ok){rAdm(x.schools);toast("School deleted")}})};
+function doLogout(){clearTimeout(svT);dirty=false;S=def();ME={id:"",pw:""};MSAL=null;
+document.querySelector(".bar").style.display="";$("adm").style.display="none";BTN.forEach(function(i){$(i).style.display="none"});$("mapl").style.display="none";
+$("as").style.display="";$("ar").style.display="none";$("atb").innerHTML="";aClr();show(-1);setLogo();document.body.className="";
+$("cp").className="ov";$("lid").value=$("lpw").value="";$("lmsg").textContent="";$("lg").className="ov show"}
+$("alo").onclick=doLogout;
+/* admin: report */
+document.addEventListener("click",function(e){var a=e.target.dataset&&e.target.dataset.a;if(!a)return;$("as").style.display=a=="s"?"":"none";$("ar").style.display=a=="r"?"":"none";if(a=="r")run("adminRep",[ME.pw],rRep)});
+function rRep(x){if(!x||!x.ok){toast("⚠ Report failed");return}var k=x.kinds||{};
+$("ar").innerHTML='<div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0">'+[["Total schools",x.schools],["Active",x.active],["Inactive",x.inactive],["Schools with data",x.withdata],["Total employees",x.employees]].map(function(c){return'<div class="box" style="min-width:140px;text-align:center"><div style="font-size:26px;font-weight:700">'+c[1]+'</div>'+c[0]+'</div>'}).join("")+'</div>'
++(Object.keys(k).length?'<h4>Employees by type</h4><table style="max-width:420px"><tbody>'+Object.keys(k).map(function(a){return'<tr><td style="text-align:left">'+esc(a)+'</td><td>'+k[a]+'</td></tr>'}).join("")+'</tbody></table>':'')
++'<h4>School-wise</h4><table><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Employees</th><th>Last updated</th></tr></thead><tbody>'+x.rows.map(function(r){return'<tr><td>'+esc(r.id)+'</td><td>'+esc(r.name)+'</td><td>'+(r.active?'Active':'Inactive')+'</td><td>'+r.emp+'</td><td>'+esc(r.upd)+'</td></tr>'}).join("")+'</tbody></table>'}
+/* master salary */
+var BTN=["bkA","msv","exb","imb","apall"];
+$("gsal").onclick=function(){S={m:1,hm:MSAL.hm||"",sal:JSON.parse(JSON.stringify(MSAL.sal))};while(S.sal.length<20)S.sal.push(blank());$("adm").style.display="none";BTN.forEach(function(i){$(i).style.display=""});show(1)};
+$("bkA").onclick=function(){$("adm").style.display="block";BTN.forEach(function(i){$(i).style.display="none"});show(-1)};
+$("msv").onclick=function(){MSAL={sal:S.sal,hm:S.hm};run("adminSal",[ME.pw,JSON.stringify(MSAL)],function(x){toast(x&&x.ok?"Saved Successfully!":"⚠ Save failed")})};
+$("mapl").onclick=function(){if(MSAL&&MSAL.sal&&confirm("Replace your salary details with the Master salary details?")){S.sal=JSON.parse(JSON.stringify(MSAL.sal));while(S.sal.length<20)S.sal.push(blank());S.hm=MSAL.hm||"";save();rSal();toast("Master salary applied")}};
+/* CSV export / import */
+var CH=["Level","Rank","Salary Scale","Grade Amount","Dearness Allowance","Uniform Allowance","Provident Fund (%)","Nagarik Lagani Kosh","Incentive Allowance","Head Teacher Allowance"],CK=["lvl","rank","scale","grade","dear","unif","kos","ins","inc"];
+function q(v){v=String(v==null?"":v);return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+$("exb").onclick=function(){var r=[CH.map(q).join(",")];S.sal.forEach(function(x){if(!x.lvl&&!n(x.scale)&&!n(x.grade))return;r.push(CK.map(function(k){return q(x[k])}).concat([r.length==1?q(S.hm):""]).join(","))});
+var b=new Blob(["\uFEFF"+r.join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="salary_details.csv";document.body.appendChild(a);a.click();a.remove()};
+function pcsv(t){var R=[],r=[],c="",o=false;for(var i=0;i<t.length;i++){var h=t[i];if(o){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else o=false}else c+=h}else if(h=='"')o=true;else if(h==","){r.push(c);c=""}else if(h=="\n"||h=="\r"){if(h=="\r"&&t[i+1]=="\n")i++;r.push(c);c="";R.push(r);r=[]}else c+=h}if(c!==""||r.length){r.push(c);R.push(r)}return R}
+$("imb").onclick=function(){$("imf").click()};
+function impRows(R){R=R.filter(function(r){return r.join("").trim()});R.shift();
+if(!R.length){toast("⚠ File has no data rows");return}
+var sal=R.map(function(r){var o={};CK.forEach(function(k,i){var v=String(r[i]==null?"":r[i]).trim();o[k]=(k=="lvl"||k=="rank")?v:rd(v)});return o});
+while(sal.length<20)sal.push(blank());S.sal=sal;var h=R[0][9];if(h!=null&&String(h).trim()!=="")S.hm=rd(String(h).trim());
+rSal();toast("Imported. Click 'Save Master Salary' to keep it.")}
+function lx(cb){if(window.XLSX)return cb();var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=cb;s.onerror=function(){toast("⚠ Excel reader could not load. Save the file as CSV and import it.")};document.head.appendChild(s)}
+$("imf").onchange=function(e){var fl=e.target.files[0];e.target.value="";if(!fl)return;var fr=new FileReader();
+if(/\.xlsx?$/i.test(fl.name)){fr.onload=function(){lx(function(){var wb=XLSX.read(fr.result,{type:"array"});impRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""}))})};fr.readAsArrayBuffer(fl)}
+else{fr.onload=function(){impRows(pcsv(String(fr.result).replace(/^\uFEFF/,"")))};fr.readAsText(fl)}};
+function applyAll(first){if(!confirm("Replace the salary details of ALL schools with the saved Master salary details? Their own salary changes will be overwritten."))return;
+var go=function(){run("adminApply",[ME.pw],function(x){toast(x&&x.ok?"Applied to "+x.count+" schools":"⚠ "+((x&&x.msg)||"Failed"))})};
+if(first){MSAL={sal:S.sal,hm:S.hm};run("adminSal",[ME.pw,JSON.stringify(MSAL)],function(x){if(x&&x.ok)go();else toast("⚠ Save failed")})}else go()}
+$("apall").onclick=function(){applyAll(true)};$("apa").onclick=function(){applyAll(false)};
+</script></body></html>
