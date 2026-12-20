@@ -101,15 +101,10 @@ function n(v){v=parseFloat(v);return isNaN(v)?0:v}
 function f(v){v=Math.round(v*100)/100;return v%1?v.toFixed(2):String(v)}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function $(i){return document.getElementById(i)}
-function opts(a,v,blank,keep){if(keep&&v!==""&&v!=null&&a.indexOf(v)<0)a=a.concat([v]);return(blank?'<option value=""></option>':'')+a.map(function(x){return'<option value="'+esc(x)+'"'+(x==v?' selected':'')+'>'+esc(x)+'</option>'}).join('')}
-var NR="श्रेणी विहिन";
-function trm(v){return String(v==null?"":v).trim()}
-function nk(r){r=trm(r);return r==NR?"":r}
-function find(l,r){l=trm(l);r=nk(r);return S.sal.filter(function(x){return trm(x.lvl)==l&&nk(x.rank)==r})[0]||{}}
-function hasRow(y){return n(y.scale)>0||n(y.grade)>0||trm(y.lvl)!==""}
-function renum(){var c=0,r=$("salb").rows;S.sal.forEach(function(y,i){var h=hasRow(y);if(h)c++;if(r[i])r[i].cells[0].textContent=h?c:""})}
-function levels(){var a=[];S.sal.forEach(function(x){var l=trm(x.lvl);if(n(x.scale)>0&&l&&a.indexOf(l)<0)a.push(l)});return a}
-function ranks(l){var a=[];l=trm(l);S.sal.forEach(function(x){var r=trm(x.rank);if(trm(x.lvl)==l&&n(x.scale)>0&&r&&a.indexOf(r)<0)a.push(r)});return a}
+function opts(a,v,blank){return(blank?'<option value=""></option>':'')+a.map(function(x){return'<option'+(x==v?' selected':'')+'>'+x+'</option>'}).join('')}
+function find(l,r){return S.sal.filter(function(x){return x.lvl==l&&x.rank==r})[0]||{}}
+function levels(){var a=[];S.sal.forEach(function(x){if(n(x.scale)>0&&a.indexOf(x.lvl)<0)a.push(x.lvl)});return a}
+function ranks(l){var a=[];S.sal.forEach(function(x){if(x.lvl==l&&n(x.scale)>0&&a.indexOf(x.rank)<0&&x.rank)a.push(x.rank)});return a}
 function days(s){return(s.days===""||s.days==null)?S.m*30:n(s.days)}
 
 function calc(s){var z=find(s.lvl,s.rank),c={};
@@ -120,16 +115,16 @@ c.M=(c.G*2)/30*d;c.N=c.H*S.m*2;c.O=!s.chad?0:(S.fest=="चाडपर्व ख
 c.P=(c.L/30*d)+c.O-(c.M+c.N);c.Q=Math.round(c.P*0.01);
 c.R=n(s.R);c.S=n(s.S);c.T=c.M+c.N+c.Q+c.R+c.S;c.U=c.P-c.Q-c.R-c.S;return c}
 
-function rSal(){$("hm").value=S.hm;var sn=0;
-$("salb").innerHTML=S.sal.map(function(x,i){var has=hasRow(x);if(has)sn++;
+function rSal(){$("hm").value=S.hm;
+$("salb").innerHTML=S.sal.map(function(x,i){var has=n(x.scale)>0||n(x.grade)>0;
 function inp(k){return'<td><input class="n" type="text" inputmode="decimal" data-s="sal" data-i="'+i+'" data-f="'+k+'" value="'+esc(x[k])+'"></td>'}
-return'<tr><td>'+(has?sn:"")+'</td>'+(i>=15?'<td><input type="text" style="width:100%" placeholder="नयाँ तह/पद" data-s="sal" data-i="'+i+'" data-f="lvl" value="'+esc(x.lvl)+'"></td>':'<td><select data-s="sal" data-i="'+i+'" data-f="lvl">'+opts(LV,x.lvl,1,1)+'</select></td>')+'<td><select data-s="sal" data-i="'+i+'" data-f="rank">'+opts(i>=10?[NR].concat(RK):RK,x.rank,1,1)+'</select></td>'+inp("scale")+inp("grade")+inp("dear")+inp("unif")+inp("kos")+inp("ins")+inp("inc")+'</tr>'}).join("")}
+return'<tr><td>'+(has?S.sal.slice(0,i+1).filter(function(y){return n(y.scale)>0||n(y.grade)>0}).length:"")+'</td>'+(i>=15?'<td><input type="text" style="width:100%" placeholder="नयाँ तह/पद" data-s="sal" data-i="'+i+'" data-f="lvl" value="'+esc(x.lvl)+'"></td>':'<td><select data-s="sal" data-i="'+i+'" data-f="lvl">'+opts(LV,x.lvl,1)+'</select></td>')+''+(i>=15?'<td><input type="text" style="width:100%" data-s="sal" data-i="'+i+'" data-f="rank" value="'+esc(x.rank)+'"></td>':'<td><select data-s="sal" data-i="'+i+'" data-f="rank">'+opts(RK,x.rank,1)+'</select></td>')+''+inp("scale")+inp("grade")+inp("dear")+inp("unif")+inp("kos")+inp("ins")+inp("inc")+'</tr>'}).join("")}
 
 function rSt(){var h="";S.st.forEach(function(s,i){var z=find(s.lvl,s.rank),lv=levels(),rk=ranks(s.lvl);
 function d(k,t,x){return'data-s="st" data-i="'+i+'" data-f="'+k+'"'}
 function cb(k,dis){return'<td><input type="checkbox" '+d(k)+(s[k]?' checked':'')+(dis?' disabled':'')+'></td>'}
 var gn="";for(var g=1;g<=10;g++)gn+='<option'+(g==s.gn?' selected':'')+'>'+g+'</option>';
-h+='<tr><td>'+(i+1)+'</td><td><input type="text" '+d("name")+' value="'+esc(s.name)+'"></td><td><input type="text" '+d("en")+' value="'+esc(s.en)+'"></td><td><input type="text" placeholder="2080-04-01" style="width:95px" '+d("date")+' value="'+esc(s.date)+'"></td><td><select '+d("lvl")+'>'+opts(lv,s.lvl,1,1)+'</select></td><td><select '+d("rank")+'>'+opts(rk,s.rank,1,1)+'</select></td><td><select '+d("kind")+'>'+opts(KIND,s.kind)+'</select></td><td class="ro">'+(n(z.scale)?f(n(z.scale)):"")+'</td><td><input class="n" type="text" style="width:55px" '+d("days")+' value="'+(s.days===""?S.m*30:esc(s.days))+'"></td>'+cb("gOn")+'<td><select '+d("gn")+(s.gOn?'':' disabled')+'>'+gn+'</select></td>'+cb("kos")+cb("nalu")+cb("ph")+cb("dear")+(S.fest?cb("chad"):"")+cb("inc")+'</tr>'});
+h+='<tr><td>'+(i+1)+'</td><td><input type="text" '+d("name")+' value="'+esc(s.name)+'"></td><td><input type="text" '+d("en")+' value="'+esc(s.en)+'"></td><td><input type="text" placeholder="2080-04-01" style="width:95px" '+d("date")+' value="'+esc(s.date)+'"></td><td><select '+d("lvl")+'>'+opts(lv,s.lvl,1)+'</select></td><td><select '+d("rank")+'>'+opts(rk,s.rank,1)+'</select></td><td><select '+d("kind")+'>'+opts(KIND,s.kind)+'</select></td><td class="ro">'+(n(z.scale)?f(n(z.scale)):"")+'</td><td><input class="n" type="text" style="width:55px" '+d("days")+' value="'+(s.days===""?S.m*30:esc(s.days))+'"></td>'+cb("gOn")+'<td><select '+d("gn")+(s.gOn?'':' disabled')+'>'+gn+'</select></td>'+cb("kos")+cb("nalu")+cb("ph")+cb("dear")+(S.fest?cb("chad"):"")+cb("inc")+'</tr>'});
 $("stb").innerHTML=h;$("fth").textContent=S.fest||"";$("fth").style.display=S.fest?"":"none"}
 
 var COLS=[["क्र. सं.","A"],["शिक्षक/ कर्मचारीको नाम","B"],["स्केल","C"],["ग्रेड सं.","D"],["ग्रेड रकम","E"],["तलब र ग्रेड जम्मा","F"],["क.सं. कोष थप","G"],["ना.ल. कोष थप","H"],["पदीय भत्ता","I"],["महंगी भत्ता","J"],["प्रोत्साहन भत्ता","K"],["मासिक त. भ.","L"],["क.सं. कोष कट्टी","M"],["ना.ल. कोष कट्टी","N"],["चाडपर्व खर्च","O"],["","P"],["सा. सु. कर कट्टी","Q"],["बचत वृद्धि कोष कट्टी","R"],["पेश्की","S"],["जम्मा कट्टी","T"],["खुद पाउने","U"],["हस्ताक्षर","V"]];
@@ -168,7 +163,7 @@ if(sc=="mn"){S.mn=v;save();return}
 if(sc=="sch"){S.sch=S.sch||{};S.sch[k]=v;save();return}
 if(sc=="fest"){S.fest=v;save();if(final){var cu=document.querySelector(".view.show");if(cu.id=="v2")rSt();if(cu.id=="v3")rBr()}return}
 if(sc=="hm"){S.hm=v;save();return}
-if(sc=="sal"){S.sal[i][k]=v;save();if(final)rSal();else renum();return}
+if(sc=="sal"){S.sal[i][k]=v;save();if(final)rSal();return}
 if(sc=="st"){var s=S.st[i];s[k]=v;
 if(k=="lvl"){var r=ranks(v);if(r.indexOf(s.rank)<0)s.rank=r[0]||""}
 if(k=="days"&&v==="")s.days="";
